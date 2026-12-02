@@ -522,4 +522,15 @@ CASES = [
 ("v1.3", "Left subdural hematoma. Intraventricular blood.", dict(intraventricular_hemorrhage="Yes")),
 ("v1.3", "Left subdural hematoma. Blood in the occipital horns of the lateral ventricles.", dict(intraventricular_hemorrhage="Yes", L_internal_appearence="NR")),
 ("v1.3", "Left subdural hematoma. No intraventricular blood.", dict(intraventricular_hemorrhage="No")),
+# 50 a density finding with a place / size, then "This is suspicious for SDH" = one finding
+("v1.3", "There is a hyperdense focus along the anterior falx measuring about 1.2 x 1.0 cm. This is suspicious for acute subdural hemorrhage.", dict(sdh_present="Yes", parafalcine_hematoma="Yes NS", parafalcine_location="Anterior", parafalcine_thickness_mm=10.0, parafalcine_density="Hyperdense", parafalcine_acuity="Acute")),
+("v1.3", "There is a hyperdense focus along the left frontal convexity measuring 6 mm. This likely represents an acute subdural hematoma.", dict(laterality="Left", L_acuity="Acute", L_hyperdense="Yes", L_thickness_mm=6.0, L_frontal_lobe="Yes")),
+("v1.3", "Hyperdense focus in the right frontal lobe. This is consistent with a calcified meningioma.", dict(sdh_present="NR", laterality="NR")),
+# 51 sdh_present: an SDH with no side or compartment is still an SDH
+("v1.3", "Acute subdural hemorrhage is suspected.", dict(sdh_present="Yes", laterality="NR")),
+("v1.3", "Small subdural hematoma.", dict(sdh_present="Yes", laterality="NR")),
+("v1.3", "No extra-axial collection.", dict(sdh_present="No")),
+("v1.3", "No new subdural hematoma.", dict(sdh_present="NR")),
+("v1.3", "Left SDH. No new subdural hematoma on the right.", dict(sdh_present="Yes", laterality="Left")),
+("v1.3", "Left subdural hygroma.", dict(sdh_present="NR")),
 ]
