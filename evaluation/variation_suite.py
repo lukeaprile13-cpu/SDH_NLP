@@ -533,4 +533,8 @@ CASES = [
 ("v1.3", "No new subdural hematoma.", dict(sdh_present="NR")),
 ("v1.3", "Left SDH. No new subdural hematoma on the right.", dict(sdh_present="Yes", laterality="Left")),
 ("v1.3", "Left subdural hygroma.", dict(sdh_present="NR")),
+# 52 orbitofrontal = frontal (not in a fracture sentence)
+("v1.3", "Small left orbitofrontal subdural hematoma.", dict(laterality="Left", L_frontal_lobe="Yes", L_occipital_lobe="NR")),
+("v1.3", "Bilateral orbito-frontal subdural hematomas.", dict(L_frontal_lobe="Yes", R_frontal_lobe="Yes")),
+("v1.3", "Left SDH. Fracture of the left orbitofrontal bone.", dict(fracture_location="Calvarial & Facial")),
 ]
