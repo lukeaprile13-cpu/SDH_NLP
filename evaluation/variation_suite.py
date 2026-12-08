@@ -543,4 +543,17 @@ CASES = [
 ("v1.3", "Left subdural hematoma compressing the left lateral ventricle with 5 mm midline shift to the right.", dict(midline_shift_direction="Right", effacement_lateral_ventricle="Yes NS", l_ventricle_laterality="Left")),
 ("v1.3", "Left subdural hematoma, not compressing the brain.", dict(mass_effect_present="No")),
 ("v1.3", "Right subdural hematoma. Gray and white matter differentiation throughout the brain is preserved.", dict(white_dark_differentiation="Yes")),
+# 56 bleed by place (sweep): blood word + linker + place = that place's bleed (full grid: evaluation/bleed_sweep.py)
+("v1.3", "Left subdural hematoma. There is some clot extension into the lateral and third ventricles.", dict(intraventricular_hemorrhage="Yes", laterality="Left")),
+("v1.3", "Left subdural hematoma. Hematoma within the right occipital horn.", dict(intraventricular_hemorrhage="Yes", laterality="Left")),
+("v1.3", "Left subdural hematoma. Hyperdense material in the temporal horn of the right lateral ventricle concerning for hemorrhagic product.", dict(intraventricular_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. Blood layering in the dependent portions of the occipital horns.", dict(intraventricular_hemorrhage="Yes", L_internal_appearence="NR")),
+("v1.3", "Left subdural hematoma. Acute blood in the left frontal sulci.", dict(subarachnoid_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. Small amount of blood within the basal cisterns.", dict(subarachnoid_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. Blood in the right thalamus.", dict(parenchymal_hemorrhage="Yes", R_temporal_lobe="NR")),
+("v1.3", "Left subdural hematoma. Possible hemorrhage within the left frontal white matter.", dict(parenchymal_hemorrhage="Yes", L_frontal_lobe="NR")),
+("v1.3", "Left subdural hematoma. Contusion with blood in the left frontal lobe.", dict(parenchymal_contusion_present="Yes", parenchymal_hemorrhage="NR")),
+("v1.3", "Left subdural hematoma. No blood in the ventricles.", dict(intraventricular_hemorrhage="No")),
+("v1.3", "Left subdural hematoma. There is epidural blood.", dict(epidural_hemorrhage="Yes")),
+("v1.3", "Left subdural blood layering in the dependent portion of the collection.", dict(intraventricular_hemorrhage="NR", laterality="Left")),
 ]
