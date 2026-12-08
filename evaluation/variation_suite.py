@@ -556,4 +556,14 @@ CASES = [
 ("v1.3", "Left subdural hematoma. No blood in the ventricles.", dict(intraventricular_hemorrhage="No")),
 ("v1.3", "Left subdural hematoma. There is epidural blood.", dict(epidural_hemorrhage="Yes")),
 ("v1.3", "Left subdural blood layering in the dependent portion of the collection.", dict(intraventricular_hemorrhage="NR", laterality="Left")),
+# 57 two places joined by and / or keep both bleeds; must-not-fire checks for the bleed rule
+("v1.3", "Left subdural hematoma. Hemorrhage within the left frontal lobe and lateral ventricle.", dict(parenchymal_hemorrhage="Yes", intraventricular_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. No blood in the ventricles or sulci.", dict(intraventricular_hemorrhage="No", subarachnoid_hemorrhage="No")),
+("v1.3", "Left subdural hematoma. No evidence of hemorrhage within the brain parenchyma or ventricles.", dict(parenchymal_hemorrhage="No", intraventricular_hemorrhage="No")),
+("v1.3", "Left subdural hematoma. Blood in the lateral and third ventricles.", dict(intraventricular_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. Calcification within the choroid plexus of the lateral ventricles.", dict(intraventricular_hemorrhage="NR")),
+("v1.3", "Left subdural hematoma. Hyperdense clot in the left transverse sinus.", dict(intraventricular_hemorrhage="NR", parenchymal_hemorrhage="NR", subarachnoid_hemorrhage="NR")),
+("v1.3", "Left subdural hematoma. Previous hemorrhage in the left basal ganglia has resolved.", dict(parenchymal_hemorrhage="No")),
+("v1.3", "Left subdural hematoma. Blood products in the subdural space.", dict(parenchymal_hemorrhage="NR", intraventricular_hemorrhage="NR")),
+("v1.3", "Left subdural hematoma. Hematoma in the left temporal fossa.", dict(parenchymal_hemorrhage="NR")),
 ]
