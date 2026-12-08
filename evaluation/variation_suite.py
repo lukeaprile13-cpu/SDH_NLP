@@ -537,4 +537,10 @@ CASES = [
 ("v1.3", "Small left orbitofrontal subdural hematoma.", dict(laterality="Left", L_frontal_lobe="Yes", L_occipital_lobe="NR")),
 ("v1.3", "Bilateral orbito-frontal subdural hematomas.", dict(L_frontal_lobe="Yes", R_frontal_lobe="Yes")),
 ("v1.3", "Left SDH. Fracture of the left orbitofrontal bone.", dict(fracture_location="Calvarial & Facial")),
+# 53 verb forms: "compressing / effacing the sulci / ventricle", "compressing the brain surface";
+#    a ventricle's side is not the shift's direction; "gray and white matter differentiation"
+("v1.3", "Large right subdural hematoma. This measures 2 cm and is compressing the brain surface, effacing the sulci, compressing the right lateral ventricle and there is midline shift by at least 6 mm.", dict(mass_effect_present="Yes NS", effacement_sulci="Yes NS", effacement_lateral_ventricle="Yes NS", l_ventricle_laterality="Right", midline_shift_present="Yes NS", midline_shift_mm=6.0, midline_shift_direction="NR")),
+("v1.3", "Left subdural hematoma compressing the left lateral ventricle with 5 mm midline shift to the right.", dict(midline_shift_direction="Right", effacement_lateral_ventricle="Yes NS", l_ventricle_laterality="Left")),
+("v1.3", "Left subdural hematoma, not compressing the brain.", dict(mass_effect_present="No")),
+("v1.3", "Right subdural hematoma. Gray and white matter differentiation throughout the brain is preserved.", dict(white_dark_differentiation="Yes")),
 ]
