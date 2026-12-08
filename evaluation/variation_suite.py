@@ -566,4 +566,16 @@ CASES = [
 ("v1.3", "Left subdural hematoma. Previous hemorrhage in the left basal ganglia has resolved.", dict(parenchymal_hemorrhage="No")),
 ("v1.3", "Left subdural hematoma. Blood products in the subdural space.", dict(parenchymal_hemorrhage="NR", intraventricular_hemorrhage="NR")),
 ("v1.3", "Left subdural hematoma. Hematoma in the left temporal fossa.", dict(parenchymal_hemorrhage="NR")),
+# 58 mass effect / effacement sweep (full grid: evaluation/mass_effect_sweep.py)
+("v1.3", "Left subdural hematoma. The right lateral ventricle is minimally effaced.", dict(effacement_lateral_ventricle="Mild", l_ventricle_laterality="Right")),
+("v1.3", "Left subdural hematoma. It is significantly compressing the third ventricle.", dict(effacement_third_ventricle="Severe", mass_effect_present="NR")),
+("v1.3", "Left subdural hematoma. There is mild effacement of the right frontal horn.", dict(effacement_lateral_ventricle="Mild", l_ventricle_laterality="Right")),
+("v1.3", "Left subdural hematoma mildly effacing the adjacent sulci.", dict(effacement_sulci="Mild", effacement_sulci_laterality="Left", mass_effect_present="NR")),
+("v1.3", "Left subdural hematoma. There is mild compression of the right frontal sulci.", dict(effacement_sulci="Mild", effacement_sulci_laterality="Right")),
+("v1.3", "Left subdural hematoma. There is mild mass effect on the adjacent sulci.", dict(mass_effect_present="Mild", effacement_sulci="Mild", effacement_sulci_laterality="Left")),
+("v1.3", "Left subdural hematoma. It is effacing the ventricular system.", dict(effacement_ventricular_system="Yes NS")),
+("v1.3", "Left subdural hematoma moderately compressing the left cerebral hemisphere.", dict(mass_effect_present="Moderate")),
+("v1.3", "Left subdural hematoma. Mild mass effect, effacing the adjacent sulci and compressing the left lateral ventricle.", dict(mass_effect_present="Mild", effacement_sulci="Yes NS", effacement_lateral_ventricle="Yes NS", l_ventricle_laterality="Left")),
+("v1.3", "Left subdural hematoma. Compression fracture of the T12 vertebral body.", dict(effacement_lateral_ventricle="NR", effacement_sulci="NR")),
+("v1.3", "Left subdural hematoma. The right lateral ventricle is dilated.", dict(effacement_lateral_ventricle="NR", l_ventricular_prominence="Yes NS")),
 ]
