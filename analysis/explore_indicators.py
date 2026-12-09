@@ -193,6 +193,11 @@ def main():
     prev = pd.DataFrame({"all %": X.mean() * 100})
     for s in strat.unique():
         prev[f"{s} %"] = X[strat == s].mean() * 100
+    sets = col(t, "set").replace("", "validation")
+    if sets.nunique() > 1:
+        print(f"sets: {sets.value_counts().to_dict()}")
+        for s in sets.unique():
+            prev[f"{s} set %"] = X[sets == s].mean() * 100
     prev = prev.round(1).sort_values("all %", ascending=False)
     prev.to_csv(f"{out}/1_prevalence.csv")
     print("\nPrevalence (%):\n" + prev.to_string())
