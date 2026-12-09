@@ -5,3 +5,5 @@
 The LCA and the outcome models (steps 9–12) are left out until the cohort is final. They're in `../v2/`.
 
 Code only: no data, no outputs, no aggregate counts.
+
+`run_nlp.py` and `NLP_v5_snapshot.ipynb` are a standalone copy of the NLP runner for the v3 notebook. Put both in the notebook's folder and set `RUNNER = "run_nlp.py"`. It needs `spacy`.
