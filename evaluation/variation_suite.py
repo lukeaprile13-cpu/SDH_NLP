@@ -480,7 +480,7 @@ CASES = [
 ("v1.3", "Moderate left subdural collection. A similar smaller collection is over the right hemisphere.", dict(L_description="Medium", R_description="NR")),
 ("v1.3", "Mild right subdural hematoma along the convexity, measuring 6 mm.", dict(R_description="Small", R_thickness_mm=6.0)),
 ("v1.3", "Right subdural hematoma along the frontal lobe with tracking hyperdense blood along the falx.", dict(R_hyperdense="NR", parafalcine_density="Hyperdense")),
-("v1.3", "Acute left subdural hematoma along the frontal lobe extending from the anterior falx to the posterior parietal level. It measures up to 1.7 cm in thickness.", dict(L_thickness_mm=17.0, L_parietal_lobe="Yes", parafalcine_hematoma="NR")),
+("v1.3", "Acute left subdural hematoma along the frontal lobe extending from the anterior falx to the posterior parietal level. It measures up to 1.7 cm in thickness.", dict(L_thickness_mm=17.0, L_parietal_lobe="Yes", parafalcine_hematoma="Left", parafalcine_location="Anterior", parafalcine_acuity="Acute")),  # bug fix: falx kept as an extension
 ("v1.3", "Large right subdural hematoma. However, AP extension is virtually the entire cerebral hemisphere.", dict(**{"R_holohemispheric _ hematoma": "Yes"})),
 ("v1.3", "Left subdural hematoma. This could represent layering blood within the ventricle.", dict(L_internal_appearence="NR")),
 ("v1.3", "Hyperdense extradural collection over the left hemisphere, felt to be subdural in location as it crosses sutures.", dict(laterality="Left", L_hyperdense="Yes", epidural_hemorrhage="NR")),
@@ -589,4 +589,6 @@ CASES = [
 ("v1.3", "Thin subdural hematoma along the falx, 4 mm thick.", dict(parafalcine_thickness_mm=4.0)),
 ("v1.3", "Left subdural hematoma. Right frontal intraparenchymal hematoma. Maximum dimensions are 2.6 x 1.0 cm.", dict(L_thickness_mm="NR", parenchymal_hemorrhage="Yes")),
 ("v1.3", "Left subdural hematoma. Left scalp hematoma, 8 mm thick.", dict(L_thickness_mm="NR", scalp_hematoma="Yes")),
+# 60 bug fix of item 30: "extends from the anterior falx to the ..." keeps the falx as an extension
+("v1.3", "Subacute subdural hematoma on the right extends from the anterior falx to the posterior parietal, approximately 9 cm in length. Maximum depth 15 mm at the level of the frontal horns.", dict(laterality="Right", R_acuity="Subacute", R_thickness_mm=15.0, R_parietal_lobe="Yes", parafalcine_hematoma="Right", parafalcine_location="Anterior", parafalcine_acuity="Subacute", parafalcine_thickness_mm="NR")),
 ]
