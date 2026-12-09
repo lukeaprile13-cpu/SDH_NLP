@@ -578,4 +578,15 @@ CASES = [
 ("v1.3", "Left subdural hematoma. Mild mass effect, effacing the adjacent sulci and compressing the left lateral ventricle.", dict(mass_effect_present="Mild", effacement_sulci="Yes NS", effacement_lateral_ventricle="Yes NS", l_ventricle_laterality="Left")),
 ("v1.3", "Left subdural hematoma. Compression fracture of the T12 vertebral body.", dict(effacement_lateral_ventricle="NR", effacement_sulci="NR")),
 ("v1.3", "Left subdural hematoma. The right lateral ventricle is dilated.", dict(effacement_lateral_ventricle="NR", l_ventricular_prominence="Yes NS")),
+# 59 size sweep (full grid: evaluation/size_sweep.py)
+("v1.3", "Left subdural hematoma measuring 2.6 cm AP by 0.5 cm transverse.", dict(L_thickness_mm=5.0)),
+("v1.3", "Left subdural hematoma. Maximum dimensions are 2.6 cm AP by 0.5 cm transverse.", dict(L_thickness_mm=5.0)),
+("v1.3", "Left subdural hematoma measuring 26 mm in length and 8 mm in thickness.", dict(L_thickness_mm=8.0)),
+("v1.3", "Left subdural hematoma measuring 26 mm by 8 mm.", dict(L_thickness_mm=8.0)),
+("v1.3", "Left subdural hematoma has increased from 5 mm to 8 mm.", dict(L_thickness_mm=8.0)),
+("v1.3", "Left subdural hematoma now measuring 8 mm compared to 5 mm previously.", dict(L_thickness_mm=8.0)),
+("v1.3", "Left subdural hematoma. It is 8 mm thick.", dict(L_thickness_mm=8.0)),
+("v1.3", "Thin subdural hematoma along the falx, 4 mm thick.", dict(parafalcine_thickness_mm=4.0)),
+("v1.3", "Left subdural hematoma. Right frontal intraparenchymal hematoma. Maximum dimensions are 2.6 x 1.0 cm.", dict(L_thickness_mm="NR", parenchymal_hemorrhage="Yes")),
+("v1.3", "Left subdural hematoma. Left scalp hematoma, 8 mm thick.", dict(L_thickness_mm="NR", scalp_hematoma="Yes")),
 ]
