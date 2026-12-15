@@ -8,9 +8,9 @@ Code only: no data, no outputs, no aggregate counts.
 
 `run_nlp.py` and `NLP_v5_snapshot.ipynb` are a standalone copy of the NLP runner for the v3 notebook. Put both in the notebook's folder and set `RUNNER = "run_nlp.py"`. It needs `spacy`.
 
-## Analysis notebook (`SDH_v3_analysis_steps9-16.ipynb`)
+## Analysis notebook (`SDH_v3_analysis_steps9-17.ipynb`)
 
-Steps 9–16, in run order. The same cells are Part E of the main v3 notebook.
+Steps 9–17, in run order. The same cells are Part E of the main v3 notebook.
 
 | Step | What it does | Needs first |
 |---|---|---|
@@ -25,13 +25,14 @@ Steps 9–16, in run order. The same cells are Part E of the main v3 notebook.
 | 14d | coagulopathic sub-groups vs labs and diagnoses | 14c |
 | 15 | elbow plots and bootstrap stability | 9 setup, 14c |
 | 16 | outcome checks and all-cause readmission | 10 |
+| 17 | frailty (FI-Lab from labs, Hospital Frailty Risk Score from codes): are the phenotypes just frailty? | 14c |
 
 ## After NLP validation: rerun order
 
 1. Fix the NLP rules found in validation, update `NLP_v5_snapshot.ipynb`, and rerun the NLP on **all** reports (step 6).
 2. Rerun steps 6c and 8 (clustering inputs).
 3. Rerun steps 9 setup, 9 and 10. Check that the elbow still points to 4; if it doesn't, set `K` in step 10.
-4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 and 16.
+4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15, 16 and 17.
 5. Steps 13 (macrocytosis) and 16 only need step 10.
 
 Names come from rules in 14c, not from class numbers, so later steps keep working if the class numbers change after a refit.
