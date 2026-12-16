@@ -44,13 +44,15 @@ def npct(s):
 def med(s, d=0):
     s = pd.to_numeric(s, errors="coerce").dropna()
     return f"{s.median():.{d}f} ({s.quantile(.25):.{d}f}-{s.quantile(.75):.{d}f})" if len(s) >= 6 else "-"
+SHOWN = []
 def logit(formula, d):
     for kw in ({}, {"method": "bfgs", "maxiter": 3000}):
         try:
             m = smf.logit(formula, data=d).fit(disp=0, **kw)
             if np.isfinite(m.llf): return m
-        except Exception:
-            pass
+        except Exception as e:
+            if not SHOWN:                                    # show the first error once, to help debugging
+                SHOWN.append(1); print(f"  [model error, shown once] {type(e).__name__}: {str(e)[:200]}")
     return None
 def or_ci(m, term="female"):
     if m is None or term not in m.params: return "did not fit"
@@ -123,6 +125,10 @@ t["year"] = pd.to_datetime(t.baseline_time_zero, errors="coerce").dt.year.astype
 t["tbin"] = pd.cut(t.thick, [0, 5, 10, 15, 20, 25, 30, 50], labels=["1-5", "6-10", "11-15", "16-20", "21-25", "26-30", ">30"])
 for c in ["acute", "age_band", "hospital", "year", "charlson_group", "laterality", "Sex"]:
     t[c] = np.asarray(t[c].astype(str), dtype=object)
+for c in ["age", "thick", "shift_mm", "shift5", "shift_any", "female", "died", "home", "surgery", "fi_lab",
+          "anticoag", "antiplatelet", "mass_effect_level"]:      # plain numpy floats (older statsmodels / patsy)
+    t[c] = pd.to_numeric(pd.Series(np.asarray(t[c], dtype=object), index=t.index), errors="coerce").astype("float64")
+t = t.reset_index(drop=True)
 
 # ---- 0. cohort and reporting -------------------------------------------------------------------------------
 print("=== 0. Cohort and reporting by sex ===")
@@ -267,7 +273,7 @@ for sx, col, val in (("women", "#B8337A", 1), ("men", "#2F6DB5", 0)):
 ax[0].set(xlabel="SDH thickness, mm", ylabel="% with midline shift >= 5 mm",
           title="Midline shift by thickness\n(dots observed, lines adjusted for age and acuity)")
 ax[1].set(xlabel="SDH thickness, mm", ylabel="% with SDH surgery", title="Surgery by thickness (observed)")
-ax[0].legend(loc="upper left", fontsize=9)
+if cw is not None: ax[0].legend(loc="upper left", fontsize=9)
 for a in ax: a.set_ylim(0, 100); a.grid(alpha=.3)
 plt.tight_layout(); plt.savefig(OUT / "sexme_figure.png", dpi=200)
 print("\nSaved: sexme_table1.csv, sexme_results.csv, sexme_bins.csv, sexme_figure.png")
