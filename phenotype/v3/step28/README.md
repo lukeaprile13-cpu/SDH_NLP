@@ -6,6 +6,8 @@ Output is aggregate only. Counts under 6 are shown as `<6`, and hospitals are ne
 
 ## How to run
 
+**Notebook:** `SDH_step28_robustness.ipynb` has everything in one file (same code). Run the settings and shared-code cells, then A, B, E, D, C. F waits for the radiologists. The scripts below do the same thing from a terminal.
+
 Run the scripts on GEMINI from this folder:
 
 ```bash
