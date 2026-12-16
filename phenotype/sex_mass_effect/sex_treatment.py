@@ -229,7 +229,7 @@ for lab, d in [("anticoagulant order within 24 h", t[t.anticoag == 1]), ("INR >=
     for sx, v in (("women", 1), ("men", 0)):
         g = d[d.female == v]; r = g.rev_hours.dropna()
         print(f"  {lab:32s} {sx:5s}: reversed {npct(g.rev_hours.notna()):>20s}   hours median (IQR) {med(r):>18s}"
-              f"   within 6 h of those reversed {npct(r <= 6):>18s}")
+              f"   within 6 h of those reversed {npct(r <= 6) if len(r) >= 6 else '-':>18s}")
     r = d[d.rev_hours.notna()]
     if (r.female == 1).sum() >= 6 and (r.female == 0).sum() >= 6:
         print(f"  {'':32s} Mann-Whitney p {stats.mannwhitneyu(r.rev_hours[r.female == 1], r.rev_hours[r.female == 0]).pvalue:.2g}")
