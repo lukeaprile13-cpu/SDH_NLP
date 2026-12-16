@@ -8,9 +8,9 @@ Code only: no data, no outputs, no aggregate counts.
 
 `run_nlp.py` and `NLP_v5_snapshot.ipynb` are a standalone copy of the NLP runner for the v3 notebook. Put both in the notebook's folder and set `RUNNER = "run_nlp.py"`. It needs `spacy`.
 
-## Analysis notebook (`SDH_v3_analysis_steps9-24.ipynb`)
+## Analysis notebook (`SDH_v3_analysis_steps9-25.ipynb`)
 
-Steps 9–24, in run order. The same cells are Part E of the main v3 notebook.
+Steps 9–25, in run order. The same cells are Part E of the main v3 notebook.
 
 | Step | What it does | Needs first |
 |---|---|---|
@@ -23,7 +23,7 @@ Steps 9–24, in run order. The same cells are Part E of the main v3 notebook.
 | 14 / 14b | sub-classes within each class / small-SDH report check | 9 setup, 11 |
 | 14c | names phenotypes and sub-groups by rule -> `step14c_phenotype_names.csv` | 14 |
 | 14d | coagulopathic sub-groups vs labs and diagnoses | 14c |
-| 15 | elbow plots and bootstrap stability (records each refit's fit, 10 starts) | 9 setup, 14c |
+| 15 | elbow plots and bootstrap stability (records each refit's fit, 10 starts; use 50+ starts for the final run) | 9 setup, 14c |
 | 16 | outcome checks and all-cause readmission | 10 |
 | 17 | frailty (FI-Lab from labs, Hospital Frailty Risk Score from codes): are the phenotypes just frailty? | 14c |
 | 18 | treatments by phenotype: reversal agents, anticoagulants, transfusion (inventory) | 14c |
@@ -33,13 +33,14 @@ Steps 9–24, in run order. The same cells are Part E of the main v3 notebook.
 | 22 | bedside classifier (forward selection, flowchart, death AUC) | 14c |
 | 23 | temporal validation: fit on early years, test on later years | 9 setup, 14c |
 | 24 | blinded clinician chart review: review sheet (part A), agreement (part B) | 14c |
+| 25 | hygroma wording by phenotype; in-hospital survival (Kaplan-Meier, cumulative incidence, hazard ratios) | 14c |
 
 ## After NLP validation: rerun order
 
 1. Fix the NLP rules found in validation, update `NLP_v5_snapshot.ipynb`, and rerun the NLP on **all** reports (step 6).
 2. Rerun steps 6c and 8 (clustering inputs).
 3. Rerun steps 9 setup, 9 and 10. Check that the elbow still points to 4; if it doesn't, set `K` in step 10.
-4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 to 24 (step 23 also needs step 9 setup).
+4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 to 25 (step 23 also needs step 9 setup).
 5. Steps 13 (macrocytosis) and 16 only need step 10.
 
 Names come from rules in 14c, not from class numbers, so later steps keep working if the class numbers change after a refit.
