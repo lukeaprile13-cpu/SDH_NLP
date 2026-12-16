@@ -51,6 +51,7 @@ if "3" in PARTS:
     sexc = next((c for c in ["sex", "gender"] if c in enc_cols), None)
     enc = read("step1_encounters", ["genc_id", agec, sexc, "hospital_num", "time_zero", "dv_in_hospital_mortality_derived",
                                     "dv_icu_entry_derived"])
+    ep1 = ep1.drop(columns=[c for c in enc.columns if c != "genc_id" and c in ep1.columns])   # step 1 wins
     e = ep1.merge(enc, on="genc_id", how="left")
     e["died"] = e.dv_in_hospital_mortality_derived.astype("boolean").fillna(False).astype(bool)
     e["icu"] = e.dv_icu_entry_derived.astype("boolean").fillna(False).astype(bool)
@@ -59,10 +60,15 @@ if "3" in PARTS:
     P = pd.DataFrame({"died": g.died.any(), "icu": g.icu.any()})
     if {"arrive", "leave"} <= set(e.columns):
         P["los"] = (g.leave.max() - g.arrive.min()).dt.total_seconds() / 86400
-    P["age"] = num(first[agec].reindex(P.index)) if agec else np.nan
-    P["female"] = (first[sexc].reindex(P.index).astype(str).str.upper().str[:1] == "F").astype(float) if sexc else np.nan
-    P["hospital"] = first.hospital_num.reindex(P.index).astype(str)
-    P["year"] = pd.to_datetime(first.time_zero.reindex(P.index), errors="coerce").dt.year
+    def col(*names):                     # first column that exists (a merge can add _x / _y to shared names)
+        for n in names:
+            for c in (n, f"{n}_y", f"{n}_x"):
+                if n and c in first.columns: return first[c].reindex(P.index)
+        return pd.Series(np.nan, index=P.index)
+    P["age"] = num(col(agec))
+    P["female"] = (col(sexc).astype(str).str.upper().str[:1] == "F").astype(float) if sexc else np.nan
+    P["hospital"] = col("hospital_num", "hospital_id", "hospital").astype(str)
+    P["year"] = pd.to_datetime(col("time_zero", "arrive"), errors="coerce").dt.year
     if "from_transfer" in first.columns:
         P["transferred_in"] = first.from_transfer.reindex(P.index).astype("boolean").astype(float)
     P["death_24h"] = (P.died & (P.get("los", pd.Series(np.nan, index=P.index)) <= 1)).astype(float)
