@@ -222,6 +222,18 @@ if len(rv) >= 12:
 else:
     print("  hours to first reversal: pharmacy times not available or too few reversed patients")
 
+print("\n=== A2. Check: time to first reversal dose (vitamin K / PCC / andexanet / idarucizumab) by sex ===")
+print("  (pharmacy anticoagulant orders miss patients whose home anticoagulant was stopped on arrival; INR is a check)")
+for lab, d in [("anticoagulant order within 24 h", t[t.anticoag == 1]), ("INR >= 1.5", t[t.inr >= 1.5]),
+               ("INR >= 2.0", t[t.inr >= 2.0])]:
+    for sx, v in (("women", 1), ("men", 0)):
+        g = d[d.female == v]; r = g.rev_hours.dropna()
+        print(f"  {lab:32s} {sx:5s}: reversed {npct(g.rev_hours.notna()):>20s}   hours median (IQR) {med(r):>18s}"
+              f"   within 6 h of those reversed {npct(r <= 6):>18s}")
+    r = d[d.rev_hours.notna()]
+    if (r.female == 1).sum() >= 6 and (r.female == 0).sum() >= 6:
+        print(f"  {'':32s} Mann-Whitney p {stats.mannwhitneyu(r.rev_hours[r.female == 1], r.rev_hours[r.female == 0]).pvalue:.2g}")
+
 print("\n=== B. Other treatments ===")
 analyse("B", "tranexamic acid within 24 h", "txa24", t)
 analyse("B", "levetiracetam within 24 h (seizure prophylaxis)", "lev24", t)
