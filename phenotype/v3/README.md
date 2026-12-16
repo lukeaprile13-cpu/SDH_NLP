@@ -36,6 +36,7 @@ Steps 9–27, in run order. The same cells are Part E of the main v3 notebook.
 | 25 | hygroma wording by phenotype; in-hospital survival (Kaplan-Meier, cumulative incidence, hazard ratios) | 14c |
 | 26 | sex-specific scaling of hemoglobin and creatinine: refit and compare with the current phenotypes | 9 setup, 14c |
 | 27 | sex analysis (SAGER): phenotype distribution and profile by sex, outcomes by sex with phenotype x sex interaction, cumulative incidence of death by sex | 14c |
+| 27b | surgery by sex in the older, large isolated SDH phenotype: step-by-step adjustment for CT features, comorbidity, frailty, blood thinners, hospital and year | 14c, 17, 18 |
 
 ## After NLP validation: rerun order
 
