@@ -38,6 +38,7 @@ Steps 9–27, in run order. The same cells are Part E of the main v3 notebook.
 | 27 | sex analysis (SAGER): phenotype distribution and profile by sex, outcomes by sex with phenotype x sex interaction, cumulative incidence of death by sex | 14c |
 | 27b | surgery by sex in the older, large isolated SDH phenotype: step-by-step adjustment for CT features, comorbidity, frailty, blood thinners, hospital and year | 14c, 17, 18 |
 | 27c | same bleed by sex (smaller intracranial volume hypothesis): mass effect at the same thickness, death at the same bleed, sex x size interaction for surgery | 14c, 17 |
+| 28 | pre-specified robustness analyses (separate scripts in `step28/`, see its README): included vs excluded, baseline timing, missingness, refits, model selection and bootstrap, frozen temporal validation, cross-validated prognostic value, competing risks, NLP validation per variable | 14c, 17, 18 |
 
 ## After NLP validation: rerun order
 
@@ -46,5 +47,6 @@ Steps 9–27, in run order. The same cells are Part E of the main v3 notebook.
 3. Rerun steps 9 setup, 9 and 10. Check that the elbow still points to 4; if it doesn't, set `K` in step 10.
 4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 to 27 (step 23 also needs step 9 setup).
 5. Steps 13 (macrocytosis) and 16 only need step 10.
+6. Step 28: run `step28/f_nlp_validation.py` first; drop any CT variable that fails, then the other step 28 scripts with `STEP28_MODE=final`.
 
 Names come from rules in 14c, not from class numbers, so later steps keep working if the class numbers change after a refit.
