@@ -8,9 +8,9 @@ Code only: no data, no outputs, no aggregate counts.
 
 `run_nlp.py` and `NLP_v5_snapshot.ipynb` are a standalone copy of the NLP runner for the v3 notebook. Put both in the notebook's folder and set `RUNNER = "run_nlp.py"`. It needs `spacy`.
 
-## Analysis notebook (`SDH_v3_analysis_steps9-26.ipynb`)
+## Analysis notebook (`SDH_v3_analysis_steps9-27.ipynb`)
 
-Steps 9–26, in run order. The same cells are Part E of the main v3 notebook.
+Steps 9–27, in run order. The same cells are Part E of the main v3 notebook.
 
 | Step | What it does | Needs first |
 |---|---|---|
@@ -35,13 +35,14 @@ Steps 9–26, in run order. The same cells are Part E of the main v3 notebook.
 | 24 | blinded clinician chart review: review sheet (part A), agreement (part B) | 14c |
 | 25 | hygroma wording by phenotype; in-hospital survival (Kaplan-Meier, cumulative incidence, hazard ratios) | 14c |
 | 26 | sex-specific scaling of hemoglobin and creatinine: refit and compare with the current phenotypes | 9 setup, 14c |
+| 27 | sex analysis (SAGER): phenotype distribution and profile by sex, outcomes by sex with phenotype x sex interaction, cumulative incidence of death by sex | 14c |
 
 ## After NLP validation: rerun order
 
 1. Fix the NLP rules found in validation, update `NLP_v5_snapshot.ipynb`, and rerun the NLP on **all** reports (step 6).
 2. Rerun steps 6c and 8 (clustering inputs).
 3. Rerun steps 9 setup, 9 and 10. Check that the elbow still points to 4; if it doesn't, set `K` in step 10.
-4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 to 26 (step 23 also needs step 9 setup).
+4. Run 11, 12, 12b, 14, 14b, then **14c**, and check that the printed profiles match the names. Then run 14d, 15 to 27 (step 23 also needs step 9 setup).
 5. Steps 13 (macrocytosis) and 16 only need step 10.
 
 Names come from rules in 14c, not from class numbers, so later steps keep working if the class numbers change after a refit.
